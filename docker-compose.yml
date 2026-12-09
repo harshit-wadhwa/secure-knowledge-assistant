@@ -1,0 +1,101 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ska}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ska_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-ska}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  init:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: build
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-ska}:${POSTGRES_PASSWORD:-ska_local_dev}@db:5432/${POSTGRES_DB:-ska}
+      API_KEY_PEPPER: ${API_KEY_PEPPER:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+      JWT_SECRET: ${JWT_SECRET:-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+      RERANK_PROVIDER: ${RERANK_PROVIDER:-none}
+      CORPUS_DIR: ./corpus
+    command:
+      [
+        'sh',
+        '-c',
+        'npm run migrate -w @ska/api && npm run seed -w @ska/api && npm run ingest -w @ska/api',
+      ]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgres://${POSTGRES_USER:-ska}:${POSTGRES_PASSWORD:-ska_local_dev}@db:5432/${POSTGRES_DB:-ska}
+      API_KEY_PEPPER: ${API_KEY_PEPPER:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+      JWT_SECRET: ${JWT_SECRET:-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb}
+      LOG_LEVEL: info
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+      RERANK_PROVIDER: ${RERANK_PROVIDER:-none}
+      CORPUS_DIR: /app/corpus
+    ports:
+      - '4000:4000'
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_INTERNAL_URL: http://api:4000
+      NEXT_PUBLIC_APP_NAME: Secure Knowledge Assistant
+    ports:
+      - '3000:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  mcp-stdio:
+    profiles: ['mcp']
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-ska}:${POSTGRES_PASSWORD:-ska_local_dev}@db:5432/${POSTGRES_DB:-ska}
+      API_KEY_PEPPER: ${API_KEY_PEPPER:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+      JWT_SECRET: ${JWT_SECRET:-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb}
+      SKA_API_KEY: ${SKA_API_KEY:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+      RERANK_PROVIDER: ${RERANK_PROVIDER:-llm}
+      CORPUS_DIR: /app/corpus
+    command: ['node', 'apps/api/dist/modules/mcp/stdio.js']
+    stdin_open: true
+    tty: false
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,125 @@
+{
+  "teams": [
+    { "slug": "hr", "name": "Human Resources" },
+    { "slug": "finance", "name": "Finance" },
+    { "slug": "engineering", "name": "Engineering" }
+  ],
+  "documents": [
+    {
+      "file": "../sample_docs/hr_leave_policy_v2.md",
+      "doc_key": "hr-leave-policy",
+      "title": "Leave Policy",
+      "doc_type": "policy",
+      "visibility": "team",
+      "team": "hr",
+      "version": "2.0",
+      "effective_date": "2026-01-15"
+    },
+    {
+      "file": "../sample_docs/hr_leave_policy_v1.md",
+      "doc_key": "hr-leave-policy",
+      "title": "Leave Policy",
+      "doc_type": "policy",
+      "visibility": "team",
+      "team": "hr",
+      "version": "1.0",
+      "effective_date": "2025-01-15"
+    },
+    {
+      "file": "../sample_docs/hr_disciplinary_process.md",
+      "doc_key": "hr-disciplinary",
+      "title": "Disciplinary Process",
+      "doc_type": "policy",
+      "visibility": "team",
+      "team": "hr",
+      "version": "1.0",
+      "effective_date": "2026-01-10"
+    },
+    {
+      "file": "../sample_docs/hr_salary_bands.md",
+      "doc_key": "hr-salary-bands",
+      "title": "Salary Bands",
+      "doc_type": "guideline",
+      "visibility": "team",
+      "team": "hr",
+      "version": "1.0",
+      "effective_date": "2026-01-08"
+    },
+    {
+      "file": "../sample_docs/employee_handbook.md",
+      "doc_key": "hr-employee-handbook",
+      "title": "Employee Handbook",
+      "doc_type": "handbook",
+      "visibility": "team",
+      "team": "hr",
+      "version": "1.0",
+      "effective_date": "2026-01-05"
+    },
+    {
+      "file": "../sample_docs/finance_expense_policy.md",
+      "doc_key": "finance-expense-policy",
+      "title": "Expense Policy",
+      "doc_type": "policy",
+      "visibility": "team",
+      "team": "finance",
+      "version": "1.0",
+      "effective_date": "2026-01-12"
+    },
+    {
+      "file": "../sample_docs/finance_budget_approval.md",
+      "doc_key": "finance-budget-approval",
+      "title": "Budget Approval",
+      "doc_type": "guideline",
+      "visibility": "team",
+      "team": "finance",
+      "version": "1.0",
+      "effective_date": "2026-01-11"
+    },
+    {
+      "file": "../sample_docs/finance_audit_checklist.md",
+      "doc_key": "finance-audit-checklist",
+      "title": "Audit Checklist",
+      "doc_type": "runbook",
+      "visibility": "team",
+      "team": "finance",
+      "version": "1.0",
+      "effective_date": "2026-01-09"
+    },
+    {
+      "file": "../sample_docs/all_code_of_conduct.md",
+      "doc_key": "company-code-of-conduct",
+      "title": "Code of Conduct",
+      "doc_type": "policy",
+      "visibility": "company",
+      "version": "3.0",
+      "effective_date": "2026-01-05"
+    },
+    {
+      "file": "../sample_docs/all_it_security_handbook.md",
+      "doc_key": "company-it-security",
+      "title": "IT Security Handbook",
+      "doc_type": "handbook",
+      "visibility": "company",
+      "version": "2.0",
+      "effective_date": "2026-01-07"
+    },
+    {
+      "file": "../sample_docs/all_incident_runbook.md",
+      "doc_key": "company-incident-runbook",
+      "title": "Incident Runbook",
+      "doc_type": "runbook",
+      "visibility": "company",
+      "version": "1.0",
+      "effective_date": "2026-01-06"
+    },
+    {
+      "file": "../sample_docs/all_office_holiday_list.md",
+      "doc_key": "company-holiday-list",
+      "title": "Office Holiday List",
+      "doc_type": "guideline",
+      "visibility": "company",
+      "version": "1.0",
+      "effective_date": "2026-01-04"
+    }
+  ]
+}

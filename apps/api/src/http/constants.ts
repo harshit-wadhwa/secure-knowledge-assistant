@@ -1,0 +1,1 @@
+export const SERVICE_UNAVAILABLE_MESSAGE = 'Service temporarily unavailable.';

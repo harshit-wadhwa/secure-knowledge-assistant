@@ -1,0 +1,41 @@
+{
+  "name": "secure-knowledge-assistant",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @ska/api",
+    "dev:web": "npm run dev -w @ska/web",
+    "build": "npm run build -w @ska/contracts && npm run build -w @ska/api && npm run build -w @ska/web",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck -w @ska/contracts && npm run typecheck -w @ska/api && npm run typecheck -w @ska/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "migrate": "npm run migrate -w @ska/api",
+    "ingest": "npm run ingest -w @ska/api",
+    "seed": "npm run seed -w @ska/api",
+    "keys": "npm run keys -w @ska/api",
+    "mcp:stdio": "npm run mcp:stdio -w @ska/api",
+    "llm:smoke": "npm run llm:smoke -w @ska/api",
+    "graph:export": "npm run graph:export -w @ska/api",
+    "eval": "npm run eval -w @ska/api",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md,yml}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "@types/node": "^22.10.1",
+    "eslint": "^9.16.0",
+    "globals": "^15.13.0",
+    "prettier": "^3.4.2",
+    "typescript-eslint": "^8.18.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

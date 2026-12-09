@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "secure-knowledge": {
+      "command": "npm",
+      "args": ["run", "mcp:stdio", "-w", "@ska/api"],
+      "cwd": "C:\\path\\to\\secure-knowledge-assistant",
+      "env": {
+        "SKA_API_KEY": "<paste key from npm run seed or npm run keys>"
+      }
+    }
+  }
+}
